@@ -33,3 +33,11 @@ Open an issue at <https://github.com/tylerzmcgrew/dc20-individual-initiative/iss
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Homebrew initiative maneuvers
+
+Enabled by the **Initiative Maneuvers** setting. The module creates Initiate, Delay and Tempo Shift as maneuver items (Compendium sidebar, "Initiative Maneuvers" compendium). Drag them onto a character's maneuvers. Only characters that have a maneuver see its window.
+
+- **Initiate / Delay:** when initiative is rolled, a window lets each character you own pick Initiate (+1d4 Help Die) or Delay (-1d4), with the Helpful/Anticipater die steps, Rally, Fast Footed, Taunter and Saver enhancements. AP and Stamina are checked and spent.
+- **Tempo Shift:** at the end of a round, choose who raises or lowers their initiative by 2 (+1 per Rhythm, optional Intermission). Not offered when initiative is rerolled each round.
+- Effects like dashing, full dodge, taunting and advantage on saves are posted as a chat reminder, not applied automatically.
