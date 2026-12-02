@@ -32,6 +32,10 @@ Enable **DC20 - Individual 5e Initiative** in a world that uses the DC20 system.
 
 Open an issue at <https://github.com/tylerzmcgrew/dc20-individual-initiative/issues> with your Foundry version, DC20 system version, active modules and any console (F12) errors.
 
+## AI assistance
+
+This module was written with AI assistance (Claude, by Anthropic). The author describes what it should do, tests it in Foundry and maintains it.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
