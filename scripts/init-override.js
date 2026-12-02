@@ -1,5 +1,5 @@
 /**
- * DC20 - Individual 5e Initiative  (v1.4.0)
+ * DC20 - Individual 5e Initiative  (v1.1.0)
  *
  * Every combatant rolls its own d20 initiative (like D&D 5e).
  * The only combatants that are "linked" under another combatant are real DC20
