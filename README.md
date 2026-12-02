@@ -1,6 +1,6 @@
 # DC20 - Individual 5e Initiative
 
-**Version 1.1.0**
+**Version 1.1.1**
 
 A Foundry VTT module for the **DC20 RPG** system (`dc20rpg`) that changes combat initiative to individual d20 rolls per actor, similar to D&D 5e.
 
@@ -38,8 +38,8 @@ MIT. See [LICENSE](LICENSE).
 
 ## Homebrew initiative maneuvers
 
-Enabled by the **Initiative Maneuvers** setting. The module creates Initiate, Delay and Tempo Shift as maneuver items (Compendium sidebar, "Initiative Maneuvers" compendium). Drag them onto a character's maneuvers. Only characters that have a maneuver see its window.
+Enabled by the **Initiative Maneuvers** setting. The module creates Initiate, Delay and Tempo Shift as maneuver items (Compendium sidebar, "Initiative Maneuvers" compendium). Drag them onto a character's or NPC's maneuvers. Only creatures that have a maneuver are prompted, and you can always decline.
 
-- **Initiate / Delay:** when initiative is rolled, a window lets each character you own pick Initiate (+1d4 Help Die) or Delay (-1d4), with the Helpful/Anticipater die steps, Rally, Fast Footed, Taunter and Saver enhancements. AP and Stamina are checked and spent.
+- **Initiate / Delay:** when initiative is rolled, a prompt lets each character or NPC you own pick Initiate (or skip with Neither / Don't use) (+1d4 Help Die) or Delay (-1d4), with the Helpful/Anticipater die steps, Rally, Fast Footed, Taunter and Saver enhancements. AP and Stamina are checked and spent.
 - **Tempo Shift:** at the end of a round, choose who raises or lowers their initiative by 2 (+1 per Rhythm, optional Intermission). Not offered when initiative is rerolled each round.
 - Effects like dashing, full dodge, taunting and advantage on saves are posted as a chat reminder, not applied automatically.

@@ -1,5 +1,5 @@
 /**
- * DC20 - Individual 5e Initiative  (v1.1.0)
+ * DC20 - Individual 5e Initiative  (v1.1.1)
  *
  * Every combatant rolls its own d20 initiative (like D&D 5e).
  * The only combatants that are "linked" under another combatant are real DC20
@@ -123,7 +123,7 @@ Hooks.once("init", () => {
   });
   game.settings.register(MOD, "maneuvers", {
     name: "Initiative Maneuvers",
-    hint: "Offer the homebrew Initiate and Delay maneuvers when initiative is rolled, and Tempo Shift at the end of a round. Costs are taken from the character's AP and Stamina.",
+    hint: "Offer the homebrew Initiate and Delay maneuvers when initiative is rolled, and Tempo Shift at the end of a round. Players' characters and NPCs with these maneuvers are asked each time and can decline. Costs are taken from the AP and Stamina of the creature using it.",
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "createItems", {
