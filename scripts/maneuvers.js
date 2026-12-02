@@ -26,7 +26,7 @@ function findManeuver(actor, key) {
 
 function eligible(c, keys) {
   const a = c.actor;
-  if (a?.type !== "character" || !a.isOwner) return false;
+  if (!["character", "npc"].includes(a?.type) || !a.isOwner) return false; // players' characters and NPCs
   return keys.some(k => findManeuver(a, k));
 }
 
@@ -129,7 +129,7 @@ async function freeTaunt(actor) {
 }
 
 /** Ask the player to pick one of several choices. Returns the key, or null. */
-async function choose(title, content, choices) {
+async function choose(title, content, choices, skipLabel = "Neither") {
   try {
     return await foundry.applications.api.DialogV2.wait({
       window: { title },
@@ -137,7 +137,7 @@ async function choose(title, content, choices) {
       rejectClose: false,
       buttons: [
         ...choices.map((c, i) => ({ action: c.key, label: c.label, default: i === 0, callback: () => c.key })),
-        { action: "none", label: "Neither", callback: () => null }
+        { action: "none", label: skipLabel, callback: () => null }
       ]
     }) ?? null;
   } catch (e) { return null; }
@@ -194,9 +194,14 @@ export async function promptInitiativeManeuvers(combatants) {
       key = await choose("Initiative Maneuver", `${esc(c.name)} can use Initiate or Delay (one of them) for this initiative roll.`, [
         { key: "initiate", label: "Initiate (+1d4 Help Die)" },
         { key: "delay", label: "Delay (-1d4, full dodge)" }
-      ]);
-    } else key = ini ? "initiate" : "delay";
-    if (!key) continue;
+      ], "Neither");
+    } else {
+      const only = ini ?? del;
+      key = await choose("Initiative Maneuver", `Does ${esc(c.name)} use ${esc(only.name)} for this initiative roll?`, [
+        ini ? { key: "initiate", label: `Use ${esc(ini.name)}` } : { key: "delay", label: `Use ${esc(del.name)}` }
+      ], "Don't use");
+    }
+    if (!key) continue; // declined
 
     const item = key === "initiate" ? ini : del;
     const used = await useManeuver(item);
@@ -262,7 +267,7 @@ export async function promptTempoShift(combat) {
     const item = findManeuver(c.actor, "tempo");
     const use = await choose("Tempo Shift", `The round has ended. Does ${esc(c.name)} use ${esc(item.name)}? (current initiative ${esc(c.initiative ?? "-")})`, [
       { key: "yes", label: "Use Tempo Shift" }
-    ]);
+    ], "Don't use");
     if (!use) continue;
     const used = await useManeuver(item);
     if (!used) continue;

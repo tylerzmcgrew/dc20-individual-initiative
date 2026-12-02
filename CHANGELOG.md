@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- NPC tokens can now use the Initiate, Delay and Tempo Shift maneuvers (the GM is prompted for them), not only player characters.
+- You are always asked before a maneuver is used and can decline. Previously a creature with only Initiate or only Delay was forced into the Roll window. Each prompt now has a "Don't use" / "Neither" button.
+
 ## 1.1.0
 
 - Fixed regular tokens (for example a "Purple Drake") being treated as summons and nested under another combatant. Linking now uses only DC20's real companion data (actor type Companion with an owner in the combat, set to share initiative). Name keywords, parentheses and token distance are no longer used.

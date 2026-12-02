@@ -2,7 +2,7 @@
   "id": "dc20-individual-initiative",
   "title": "DC20 - Individual 5e Initiative",
   "description": "Changes DC20 combat initiative to individual d20 rolls per actor, like D&D 5e.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "authors": [
     {
       "name": "Tyler McGrew",
