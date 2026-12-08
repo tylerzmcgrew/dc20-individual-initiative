@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Needs Foundry 14 or later, as the DC20 system itself does (it said 11).
+
 ## 1.1.1
 
 - NPC tokens can now use the Initiate, Delay and Tempo Shift maneuvers (the GM is prompted for them), not only player characters.
