@@ -1,4 +1,4 @@
-# Builds module.zip and module.json when a release is published
+# Builds dc20-individual-initiative.zip and module.json when a release is published
 name: Release Module
 
 on:
@@ -23,18 +23,18 @@ jobs:
           VERSION="${TAG#v}"
           jq --arg v "$VERSION" \
              --arg manifest "https://github.com/${REPO}/releases/latest/download/module.json" \
-             --arg download "https://github.com/${REPO}/releases/download/${TAG}/module.zip" \
+             --arg download "https://github.com/${REPO}/releases/download/${TAG}/dc20-individual-initiative.zip" \
              '.version = $v | .manifest = $manifest | .download = $download' \
              module.json > module.tmp.json
           mv module.tmp.json module.json
           cat module.json
 
-      - name: Build module.zip
-        run: zip -r module.zip module.json scripts README.md LICENSE CHANGELOG.md
+      - name: Build dc20-individual-initiative.zip
+        run: zip -r dc20-individual-initiative.zip module.json scripts README.md LICENSE CHANGELOG.md
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           files: |
             module.json
-            module.zip
+            dc20-individual-initiative.zip
