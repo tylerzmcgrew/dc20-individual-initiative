@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- All the text is now in a language file (`lang/en.json`), so the module can be translated. Nothing looks different in English.
 - Needs Foundry 14 or later, as the DC20 system itself does (it said 11).
 
 ## 1.1.1

@@ -29,5 +29,12 @@
   "download": "https://github.com/tylerzmcgrew/dc20-individual-initiative/releases/download/v1.1.1/dc20-individual-initiative.zip",
   "bugs": "https://github.com/tylerzmcgrew/dc20-individual-initiative/issues",
   "changelog": "https://github.com/tylerzmcgrew/dc20-individual-initiative/blob/main/CHANGELOG.md",
-  "license": "https://github.com/tylerzmcgrew/dc20-individual-initiative/blob/main/LICENSE"
+  "license": "https://github.com/tylerzmcgrew/dc20-individual-initiative/blob/main/LICENSE",
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
 }

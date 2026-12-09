@@ -1,0 +1,83 @@
+{
+  "DC20II": {
+    "Settings": {
+      "Reroll": {
+        "Name": "Reroll Initiative Each Round",
+        "Hint": "Reroll every combatant's initiative at the start of each new round."
+      },
+      "Maneuvers": {
+        "Hint": "Offer the homebrew Initiate and Delay maneuvers when initiative is rolled, and Tempo Shift at the end of a round. Players' characters and NPCs with these maneuvers are asked each time and can decline. Costs are taken from the AP and Stamina of the creature using it."
+      },
+      "Create": {
+        "Name": "Create Maneuver Items",
+        "Hint": "Tick and save to (re)create the Initiate, Delay and Tempo Shift maneuver items in the Initiative Maneuvers compendium. Missing ones are created automatically the first time the module runs."
+      },
+      "Link": {
+        "Name": "Companion Initiative",
+        "Hint": "Which DC20 companions act together with their owner. Regular tokens and NPCs are never linked.",
+        "Shared": "Only companions set to share initiative with their owner (DC20 default)",
+        "Always": "All companions whose owner is in the combat",
+        "Never": "Nobody - every token rolls for itself"
+      }
+    },
+    "Notes": {
+      "Created": "Created {count} maneuver item(s) in the \"Initiative Maneuvers\" compendium.",
+      "Exist": "The maneuver items already exist.",
+      "FastFooted": "Fast Footed: take the Dash action now.",
+      "FastFootedRally": "Fast Footed: take the Dash action now (each Rally target ally also dashes).",
+      "Dodge": "Full Dodge applied until the start of your next turn (see Temporary effects).",
+      "DodgeManual": "Full dodge benefits apply (could not add the effect automatically).",
+      "Saver": "Saver: advantage on Physical Saves until the start of your next turn (see Temporary effects).",
+      "SaverManual": "Saver: advantage on Physical Saves until the start of your next turn.",
+      "Adds": "{name}: {item} adds {sign}1d{die} to initiative"
+    },
+    "Rally": {
+      "From": "Rally from {from} 1d{die}",
+      "Title": "Rally",
+      "ChooseOne": "{name}: choose up to {max} additional ally within 10 spaces who also gains the Help Die.",
+      "ChooseMany": "{name}: choose up to {max} additional allies within 10 spaces who also gain the Help Die.",
+      "Confirm": "Confirm",
+      "NoAllies": "No allies",
+      "TooManyOne": "Rally allows up to {max} ally.",
+      "TooManyMany": "Rally allows up to {max} allies.",
+      "Label": "{item} from {from} 1d{die}",
+      "AddsNow": "Rally: {name} adds the 1d{die} Help Die to the initiative roll being made now.",
+      "Flavor": "{name}: Rally Help Die from {from}",
+      "Added": "Rally: {name} adds {total} (1d{die}) to their initiative.",
+      "Later": "Rally: {name} will add 1d{die} to their next initiative roll.",
+      "None": "Rally: no ally was selected."
+    },
+    "Effects": {
+      "SaverName": "Saver (Delay)",
+      "SaverText": "You have <strong>ADV</strong> on Physical Saves until the start of your next turn.",
+      "DodgeName": "Full Dodge (Delay)"
+    },
+    "Taunt": {
+      "Target": "Taunter: target the creature you can see, then click Roll.",
+      "Made": "Taunter: Taunt action {n} made.",
+      "Manual": "Taunter: make a Taunt action against a creature you can see in range."
+    },
+    "Choose": {
+      "Neither": "Neither",
+      "Title": "Initiative Maneuver",
+      "Both": "{name} can use Initiate or Delay (one of them) for this initiative roll.",
+      "Initiate": "Initiate (+1d4 Help Die)",
+      "Delay": "Delay (-1d4, full dodge)",
+      "One": "Does {name} use {item} for this initiative roll?",
+      "Use": "Use {item}",
+      "DontUse": "Don't use"
+    },
+    "Tempo": {
+      "Title": "Tempo Shift",
+      "Ask": "The round has ended. Does {name} use {item}? (current initiative {init})",
+      "Use": "Use Tempo Shift",
+      "Change": "Change {name}'s initiative by {amount}.",
+      "Up": "Increase by {amount}",
+      "Down": "Decrease by {amount}",
+      "Increased": "Initiative increased by {amount}.",
+      "Decreased": "Initiative decreased by {amount}.",
+      "Intermission": "Intermission: take the Dash action now. Creatures you pass on the initiative list are treated as if you took a full disengage.",
+      "Uses": "{name} uses Tempo Shift"
+    }
+  }
+}

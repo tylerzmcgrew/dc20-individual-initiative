@@ -10,6 +10,8 @@
  */
 
 const MOD = "dc20-individual-initiative";
+/** Text from the language file (lang/en.json and others), with {name} filled in from data. */
+const t = (k, data) => (data ? game.i18n.format(`DC20II.${k}`, data) : game.i18n.localize(`DC20II.${k}`));
 const DIE = [4, 6, 8, 10, 12];
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const int = (v, max = 99) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
@@ -96,7 +98,7 @@ async function applyFullDodge(actor, origin) {
   const data = full.toObject();
   delete data._id; delete data._stats;
   data.origin = origin?.uuid ?? data.origin;
-  data.name = "Full Dodge (Delay)";
+  data.name = t("Effects.DodgeName");
   data.disabled = false;
   delete data.duration; // removed by this module at the start of your turn instead
   data.flags = { ...(data.flags ?? {}), [MOD]: { untilTurnStart: true } };
@@ -107,8 +109,8 @@ async function applyFullDodge(actor, origin) {
 async function applySaver(actor, origin) {
   const adv = '"value": 1, "type": "adv", "label": "Saver"';
   return addTempEffect(actor, origin, {
-    name: "Saver (Delay)",
-    description: "<p>You have <strong>ADV</strong> on Physical Saves until the start of your next turn.</p>",
+    name: t("Effects.SaverName"),
+    description: `<p>${t("Effects.SaverText")}</p>`,
     changes: [drm("system.dynamicRollModifier.onYou.saves.mig", adv), drm("system.dynamicRollModifier.onYou.saves.agi", adv)]
   });
 }
@@ -124,12 +126,12 @@ async function freeTaunt(actor) {
   delete data._id;
   foundry.utils.setProperty(data, "system.rollMenu.free", true); // the enhancement already paid for it
   const item = new Item.implementation(data, { parent: actor });
-  ui.notifications.info("Taunter: target the creature you can see, then click Roll.");
+  ui.notifications.info(t("Taunt.Target"));
   await item.roll();
 }
 
 /** Ask the player to pick one of several choices. Returns the key, or null. */
-async function choose(title, content, choices, skipLabel = "Neither") {
+async function choose(title, content, choices, skipLabel = t("Choose.Neither")) {
   try {
     return await foundry.applications.api.DialogV2.wait({
       window: { title },
@@ -155,17 +157,17 @@ async function pickAllies(self, pool, max) {
     let ids;
     try {
       ids = await foundry.applications.api.DialogV2.wait({
-        window: { title: "Rally" },
-        content: `<p>${esc(self.name)}: choose up to ${max} additional ally${max > 1 ? "s" : ""} within 10 spaces who also gain the Help Die.</p><form>${rows}</form>`,
+        window: { title: t("Rally.Title") },
+        content: `<p>${t(max > 1 ? "Rally.ChooseMany" : "Rally.ChooseOne", { name: esc(self.name), max })}</p><form>${rows}</form>`,
         rejectClose: false,
         buttons: [
-          { action: "ok", label: "Confirm", default: true, callback: (ev, btn) => [...btn.form.querySelectorAll("input[name=ally]:checked")].map(i => i.value) },
-          { action: "skip", label: "No allies", callback: () => [] }
+          { action: "ok", label: t("Rally.Confirm"), default: true, callback: (ev, btn) => [...btn.form.querySelectorAll("input[name=ally]:checked")].map(i => i.value) },
+          { action: "skip", label: t("Rally.NoAllies"), callback: () => [] }
         ]
       });
     } catch (e) { ids = []; }
     ids = ids ?? [];
-    if (ids.length > max) { ui.notifications.warn(`Rally allows up to ${max} ally${max > 1 ? "s" : ""}.`); continue; }
+    if (ids.length > max) { ui.notifications.warn(t(max > 1 ? "Rally.TooManyMany" : "Rally.TooManyOne", { max })); continue; }
     return ids.map(id => pool.find(c => c.id === id)).filter(Boolean);
   }
 }
@@ -191,15 +193,15 @@ export async function promptInitiativeManeuvers(combatants) {
     const ini = findManeuver(c.actor, "initiate"), del = findManeuver(c.actor, "delay");
     let key;
     if (ini && del) {
-      key = await choose("Initiative Maneuver", `${esc(c.name)} can use Initiate or Delay (one of them) for this initiative roll.`, [
-        { key: "initiate", label: "Initiate (+1d4 Help Die)" },
-        { key: "delay", label: "Delay (-1d4, full dodge)" }
-      ], "Neither");
+      key = await choose(t("Choose.Title"), t("Choose.Both", { name: esc(c.name) }), [
+        { key: "initiate", label: t("Choose.Initiate") },
+        { key: "delay", label: t("Choose.Delay") }
+      ], t("Choose.Neither"));
     } else {
       const only = ini ?? del;
-      key = await choose("Initiative Maneuver", `Does ${esc(c.name)} use ${esc(only.name)} for this initiative roll?`, [
-        ini ? { key: "initiate", label: `Use ${esc(ini.name)}` } : { key: "delay", label: `Use ${esc(del.name)}` }
-      ], "Don't use");
+      key = await choose(t("Choose.Title"), t("Choose.One", { name: esc(c.name), item: esc(only.name) }), [
+        ini ? { key: "initiate", label: t("Choose.Use", { item: esc(ini.name) }) } : { key: "delay", label: t("Choose.Use", { item: esc(del.name) }) }
+      ], t("Choose.DontUse"));
     }
     if (!key) continue; // declined
 
@@ -217,40 +219,40 @@ export async function promptInitiativeManeuvers(combatants) {
         const pool = [...(c.parent?.combatants ?? combatants)].filter(o => o.id !== c.id && o.actor);
         const allies = pool.length ? await pickAllies(c, pool, rally) : [];
         for (const a of allies) {
-          const label = `${item.name} from ${c.name} 1d${die}`;
+          const label = t("Rally.Label", { item: item.name, from: c.name, die });
           if (batch.has(a.id)) {
             add(a.id, ` + 1d${die}`, label);
-            notes.push(`Rally: ${a.name} adds the 1d${die} Help Die to the initiative roll being made now.`);
+            notes.push(t("Rally.AddsNow", { name: a.name, die }));
           } else if (Number.isFinite(a.initiative)) {
             // Already rolled: roll the Help Die now and add it to their current initiative.
             const r = await new Roll(`1d${die}`).evaluate();
-            await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: a.actor }), flavor: `${a.name}: Rally Help Die from ${c.name}` });
+            await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: a.actor }), flavor: t("Rally.Flavor", { name: a.name, from: c.name }) });
             await a.update({ initiative: a.initiative + r.total });
-            notes.push(`Rally: ${a.name} adds ${r.total} (1d${die}) to their initiative.`);
+            notes.push(t("Rally.Added", { name: a.name, total: r.total, die }));
           } else {
             // Has not rolled yet: keep the die for their next initiative roll.
             await a.setFlag(MOD, "rally", { die, from: c.name });
-            notes.push(`Rally: ${a.name} will add 1d${die} to their next initiative roll.`);
+            notes.push(t("Rally.Later", { name: a.name, die }));
           }
         }
-        if (!allies.length) notes.push("Rally: no ally was selected.");
+        if (!allies.length) notes.push(t("Rally.None"));
       }
-      if (used["fast footed"]) notes.push(`Fast Footed: take the Dash action now${rally ? " (each Rally target ally also dashes)" : ""}.`);
+      if (used["fast footed"]) notes.push(t(rally ? "Notes.FastFootedRally" : "Notes.FastFooted"));
     } else {
-      try { await applyFullDodge(c.actor, item); notes.push("Full Dodge applied until the start of your next turn (see Temporary effects)."); }
-      catch (e) { console.warn(MOD, e); notes.push("Full dodge benefits apply (could not add the effect automatically)."); }
+      try { await applyFullDodge(c.actor, item); notes.push(t("Notes.Dodge")); }
+      catch (e) { console.warn(MOD, e); notes.push(t("Notes.DodgeManual")); }
       if (used["saver"]) {
-        try { await applySaver(c.actor, item); notes.push("Saver: advantage on Physical Saves until the start of your next turn (see Temporary effects)."); }
-        catch (e) { console.warn(MOD, e); notes.push("Saver: advantage on Physical Saves until the start of your next turn."); }
+        try { await applySaver(c.actor, item); notes.push(t("Notes.Saver")); }
+        catch (e) { console.warn(MOD, e); notes.push(t("Notes.SaverManual")); }
       }
       const taunt = int(used["taunter"]);
       for (let n = 0; n < taunt; n++) {
-        try { await freeTaunt(c.actor); notes.push(`Taunter: Taunt action ${n + 1} made.`); }
-        catch (e) { console.warn(MOD, e); notes.push(`Taunter: make a Taunt action against a creature you can see in range.`); }
+        try { await freeTaunt(c.actor); notes.push(t("Taunt.Made", { n: n + 1 })); }
+        catch (e) { console.warn(MOD, e); notes.push(t("Taunt.Manual")); }
       }
     }
     add(c.id, ` ${key === "initiate" ? "+" : "-"} 1d${die}`, `${item.name} 1d${die}`);
-    await chatNote(c.actor, `${c.name}: ${item.name} adds ${key === "initiate" ? "+" : "-"}1d${die} to initiative`, notes);
+    await chatNote(c.actor, t("Notes.Adds", { name: c.name, item: item.name, sign: key === "initiate" ? "+" : "-", die }), notes);
   }
   return result;
 }
@@ -265,24 +267,24 @@ export async function promptTempoShift(combat) {
   const out = [];
   for (const c of combat.combatants.filter(c => eligible(c, ["tempo"]))) {
     const item = findManeuver(c.actor, "tempo");
-    const use = await choose("Tempo Shift", `The round has ended. Does ${esc(c.name)} use ${esc(item.name)}? (current initiative ${esc(c.initiative ?? "-")})`, [
-      { key: "yes", label: "Use Tempo Shift" }
-    ], "Don't use");
+    const use = await choose(t("Tempo.Title"), t("Tempo.Ask", { name: esc(c.name), item: esc(item.name), init: esc(c.initiative ?? "-") }), [
+      { key: "yes", label: t("Tempo.Use") }
+    ], t("Choose.DontUse"));
     if (!use) continue;
     const used = await useManeuver(item);
     if (!used) continue;
     const rhythm = int(used["rhythm"]);
     const amount = 2 + rhythm;
-    const dir = await choose("Tempo Shift", `Change ${esc(c.name)}'s initiative by ${amount}.`, [
-      { key: "up", label: `Increase by ${amount}` },
-      { key: "down", label: `Decrease by ${amount}` }
+    const dir = await choose(t("Tempo.Title"), t("Tempo.Change", { name: esc(c.name), amount }), [
+      { key: "up", label: t("Tempo.Up", { amount }) },
+      { key: "down", label: t("Tempo.Down", { amount }) }
     ]);
     if (!dir) continue;
     const shift = dir === "down" ? -amount : amount;
     out.push({ combatant: c, shift });
-    const notes = [`Initiative ${shift > 0 ? "increased" : "decreased"} by ${amount}.`];
-    if (used["intermission"]) notes.push("Intermission: take the Dash action now. Creatures you pass on the initiative list are treated as if you took a full disengage.");
-    await chatNote(c.actor, `${c.name} uses Tempo Shift`, notes);
+    const notes = [t(shift > 0 ? "Tempo.Increased" : "Tempo.Decreased", { amount })];
+    if (used["intermission"]) notes.push(t("Tempo.Intermission"));
+    await chatNote(c.actor, t("Tempo.Uses", { name: c.name }), notes);
   }
   return out;
 }

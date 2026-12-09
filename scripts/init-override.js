@@ -12,6 +12,8 @@ import { promptInitiativeManeuvers, promptTempoShift, expireTurnStartEffects } f
 import { createManeuverItems } from "./items.js";
 
 const MOD = "dc20-individual-initiative";
+/** Text from the language file (lang/en.json and others), with {name} filled in from data. */
+const t = (k, data) => (data ? game.i18n.format(`DC20II.${k}`, data) : game.i18n.localize(`DC20II.${k}`));
 
 /* -------------------------------------------- */
 /*  Helpers                                      */
@@ -117,35 +119,35 @@ const tieKey = c => num(c.getFlag(MOD, "tie"));
 
 Hooks.once("init", () => {
   game.settings.register(MOD, "rerollRound", {
-    name: "Reroll Initiative Each Round",
-    hint: "Reroll every combatant's initiative at the start of each new round.",
+    name: "DC20II.Settings.Reroll.Name",
+    hint: "DC20II.Settings.Reroll.Hint",
     scope: "world", config: true, type: Boolean, default: false
   });
   game.settings.register(MOD, "maneuvers", {
     name: "Initiative Maneuvers",
-    hint: "Offer the homebrew Initiate and Delay maneuvers when initiative is rolled, and Tempo Shift at the end of a round. Players' characters and NPCs with these maneuvers are asked each time and can decline. Costs are taken from the AP and Stamina of the creature using it.",
+    hint: "DC20II.Settings.Maneuvers.Hint",
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "createItems", {
-    name: "Create Maneuver Items",
-    hint: "Tick and save to (re)create the Initiate, Delay and Tempo Shift maneuver items in the Initiative Maneuvers compendium. Missing ones are created automatically the first time the module runs.",
+    name: "DC20II.Settings.Create.Name",
+    hint: "DC20II.Settings.Create.Hint",
     scope: "world", config: true, type: Boolean, default: false,
     onChange: async v => {
       if (!v || !game.user.isGM) return;
       const n = await createManeuverItems();
-      ui.notifications.info(n ? `Created ${n} maneuver item(s) in the "Initiative Maneuvers" compendium.` : "The maneuver items already exist.");
+      ui.notifications.info(n ? t("Notes.Created", { count: n }) : t("Notes.Exist"));
       await game.settings.set(MOD, "createItems", false);
     }
   });
   game.settings.register(MOD, "packSeeded", { scope: "world", config: false, type: Boolean, default: false });
   game.settings.register(MOD, "linkMode", {
-    name: "Companion Initiative",
-    hint: "Which DC20 companions act together with their owner. Regular tokens and NPCs are never linked.",
+    name: "DC20II.Settings.Link.Name",
+    hint: "DC20II.Settings.Link.Hint",
     scope: "world", config: true, type: String, default: "shared",
     choices: {
-      shared: "Only companions set to share initiative with their owner (DC20 default)",
-      always: "All companions whose owner is in the combat",
-      never: "Nobody - every token rolls for itself"
+      shared: "DC20II.Settings.Link.Shared",
+      always: "DC20II.Settings.Link.Always",
+      never: "DC20II.Settings.Link.Never"
     }
   });
 
@@ -202,7 +204,7 @@ function applyCombatOverrides() {
       const keep = fx.level > 0 ? "kh" : fx.level < 0 ? "kl" : "";
       const d20 = keep ? `${dice}d20${keep}` : "1d20";
       const pending = c.getFlag(MOD, "rally");
-      if (pending?.die) { fx.bonus += ` + 1d${pending.die}`; fx.labels.push(`Rally from ${pending.from} 1d${pending.die}`); }
+      if (pending?.die) { fx.bonus += ` + 1d${pending.die}`; fx.labels.push(t("Rally.From", { from: pending.from, die: pending.die })); }
       const man = maneuvers.get(c.id);
       if (man) { fx.bonus += man.bonus; fx.labels.push(man.label); }
       const formula = `${d20} + ${mod}${fx.bonus}`;

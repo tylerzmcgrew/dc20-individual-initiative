@@ -30,7 +30,7 @@ jobs:
           cat module.json
 
       - name: Build dc20-individual-initiative.zip
-        run: zip -r dc20-individual-initiative.zip module.json scripts README.md LICENSE CHANGELOG.md
+        run: zip -r dc20-individual-initiative.zip module.json scripts lang README.md LICENSE CHANGELOG.md
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2

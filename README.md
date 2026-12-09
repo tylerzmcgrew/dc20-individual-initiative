@@ -36,6 +36,10 @@ Enabled by the **Initiative Maneuvers** setting. The module creates Initiate, De
 | --- | --- | --- |
 | Reroll Initiative Each Round | Rerolls initiative for all combatants at the start of a new round. | Off |
 
+## Translations
+
+All the module's text is in [`lang/en.json`](lang/en.json): settings, prompts, chat notes and messages. To translate it, copy that file (for example to `lang/de.json`), translate the text on the right of each line (keep the words in `{braces}` as they are), and open a pull request or an issue with the file. The maneuver items' own names and rules text stay in English, like the DC20 system's content, because the module recognises the enhancements by their names.
+
 ## Support
 
 Open an issue at <https://github.com/tylerzmcgrew/dc20-individual-initiative/issues> with your Foundry version, DC20 system version, active modules and any console (F12) errors.
