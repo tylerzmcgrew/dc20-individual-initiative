@@ -1,6 +1,6 @@
 # DC20 - Individual 5e Initiative
 
-**Version 1.1.1** · Foundry VTT V14 · DC20 system 0.10.7.1
+**Version 1.1.2** · Foundry VTT V14 · DC20 system 0.10.7.1
 
 A Foundry VTT module for the **DC20 RPG** system (`dc20rpg`) that changes combat initiative to individual d20 rolls per actor, similar to D&D 5e.
 
